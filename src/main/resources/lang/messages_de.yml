@@ -4,6 +4,10 @@
 auto-login: "&aAutomatisch über die Xbox-Live-Verifizierung angemeldet."
 auto-register: "&aAutomatisch registriert und über die Xbox-Live-Verifizierung angemeldet."
 
+# Konsolbenachrichtigung, wenn ein Bedrock-Spieler durchgelassen wird.
+console-login: "Bedrock-Spieler {name} (uuid={uuid}, über Xbox Live verifiziert) wurde automatisch angemeldet"
+console-register: "Bedrock-Spieler {name} (uuid={uuid}, über Xbox Live verifiziert) wurde automatisch registriert und angemeldet"
+
 command-reload-done: "&aKonfiguration und Nachrichten neu geladen."
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7Aktiviert: {state}"

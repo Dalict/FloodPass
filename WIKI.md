@@ -135,7 +135,7 @@ Connect with a Bedrock client to Geyser's port (default UDP 19132). The auto-log
 | Command | Permission | Description |
 |---|---|---|
 | `/floodpass` | `floodpass.admin` (default OP) | Show status (enabled, delay, auto-register) |
-| `/floodpass reload` | `floodpass.admin` | Reload config and language files, restoring missing files |
+| `/floodpass reload` | `floodpass.admin` | Reload the config and language files, and run one self-healing pass (restores missing files, options and message keys) |
 
 Alias: `/fpass`
 
@@ -158,22 +158,39 @@ File: `plugins/FloodPass/config.yml`
 | `debug` | `false` | Log every sign-in decision to the console |
 | `config-version` | `3` | Internal layout version, do not edit |
 
-### Language Files
+### Messages and Language Files
 
-- Location: `plugins/FloodPass/lang/messages_<language>.yml`
-- To add a language: create `messages_zh_tw.yml`, set `language: zh_tw`
-- Missing keys fall back in this order: disk file, bundled same language, bundled English
-- Messages support `&` color codes; an empty string disables that message
+Every player message and console notification FloodPass sends comes from a language file - nothing is hard-coded. Three concepts cover it:
 
-### Config Self-Healing
+**A key is a message**: the full key set never has to be memorized - open any bundled file (for example `messages_en.yml`) to see every key with its comments. When an update ships new keys, the self-healing pass appends them to your file (see Self-Healing below).
 
-On startup and on `/floodpass reload`, the plugin checks the structure of `config.yml`:
+**Three-level fallback**: a key is looked up in this order - disk file, bundled file of the same language, bundled English. Partially edited files keep working; a custom language file with a single line works too; the console reports the fallback when it happens.
+
+**Emptying a key disables it**: set a key to an empty string and that message is no longer sent - this is the only supported way to turn a message off. Deleting a key does not work: self-healing adds deleted keys back.
+
+Placeholders (such as `{name}` and `{uuid}`) and color codes (`&`) are documented in the comments above each key - have a look before editing.
+
+**Console audit notice**: when a Bedrock player is let through (auto sign-in or auto-register), the console prints one line saying which player, which UUID, and whether it was a sign-in or a registration. It goes through the language files like everything else - empty the key to silence it, edit the key to reword it.
+
+Files live in `plugins/FloodPass/lang/messages_<language>.yml`. To add a language: copy a bundled file under a new name (for example `messages_zh_tw.yml`) and set `language` to match.
+
+### Self-Healing
+
+The plugin treats the bundled jar files as the **template** and the disk files as **your data**. On startup and on `/floodpass reload` the two are compared: structure is topped up, data is never touched. New options and message keys therefore appear automatically after an update, while everything you changed survives unchanged.
+
+**config.yml (structure check + value migration)**
 
 - Already current: nothing happens
-- Missing new keys / old version / wrong types: back up as `config.yml.backup-<timestamp>`, migrate old values into the bundled template and write it back, **comments preserved**
+- Missing keys / old version / wrong types: back up as `config.yml.backup-<timestamp>`, migrate old values into the bundled template and write it back, comments preserved
 - Corrupt YAML: back up as `config.yml.broken-<timestamp>` and reset to defaults
 
-Comments added manually by the owner are kept only in the backup when a migration rewrites the file, because the rewrite uses the bundled template's comments.
+**Language files (missing-key backfill)**
+
+- Missing message keys are appended, with their template comments, at the position the template defines; your translations, ordering and comments are untouched
+- The pass is append-only, so no backups are made; even if a write failed, the three-level fallback keeps every message working
+- Custom languages (not among the 17 bundled ones) have no template to diff against and are not rewritten; they work through the fallback
+
+**One consequence**: empty a message to turn it off, edit comments freely (they are never overwritten), and deleting keys is pointless (they come back).
 
 ---
 
@@ -186,6 +203,8 @@ Comments added manually by the owner are kept only in the backup when a migratio
 - **Pre-login re-allow instead of relaxing the regex**: only AuthMe's single nickname deny is restored; the regex still protects Java players
 - **Collision guard borrows AuthMe's own skip path**: it never fights the premium interceptor; it only rewrites the packet name of verified Floodgate connections
 - **Comment-preserving config migration**: the self-healer replaces values line by line in the bundled text template instead of saving a parsed object
+- **Template and data are separate**: bundled files are always the template, disk files are always the data; updates only top up structure and never rewrite what you changed
+- **Everything message-related lives in the language files**: player messages and console notifications alike - rewording, switching languages and silencing a notice are all edits to the same file
 
 ---
 
@@ -217,6 +236,7 @@ Comments added manually by the owner are kept only in the backup when a migratio
 | No Floodgate-prefixed name appears on the backend at all | Geyser is not sending the Floodgate identity | Check Geyser's `java.auth-type: floodgate`, `validate-bedrock-login: true`, `key.pem`, and the backend Floodgate |
 | No console output on Windows with `nogui` | Started from a non-console host, invalid stdin handle | Remove `nogui`, or start the script from Explorer |
 | Config comments disappear after an upgrade | Versions before 1.0.4 rewrote the file through Bukkit's YAML save | Upgrade to 1.0.4+; old comments are in the backup |
+| No Bedrock sign-in notice in the console | The message key is emptied, or the language file is missing keys and fell back | Check whether `console-login` / `console-register` are empty; look at the "Loaded messages" line in the startup log |
 
 Useful checks:
 

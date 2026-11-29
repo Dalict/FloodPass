@@ -4,6 +4,10 @@
 auto-login: "&aAutomatisch ingelogd via Xbox Live-verificatie."
 auto-register: "&aAutomatisch geregistreerd en ingelogd via Xbox Live-verificatie."
 
+# Consonolemeldingen wanneer een Bedrock-speler wordt doorgelaten.
+console-login: "Bedrock-speler {name} (uuid={uuid}, geverifieerd via Xbox Live) is automatisch ingelogd"
+console-register: "Bedrock-speler {name} (uuid={uuid}, geverifieerd via Xbox Live) is geregistreerd en automatisch ingelogd"
+
 command-reload-done: "&aConfiguratie en berichten opnieuw geladen."
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7Ingeschakeld: {state}"

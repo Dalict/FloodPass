@@ -105,10 +105,14 @@ public final class BedrockListener implements Listener {
                 if (preJoin != null) {
                     // AuthMe performed the sign-in after our pre-join bypass;
                     // confirm it to the player like a normal FloodPass login.
-                    String key = preJoin.wasRegistered() ? "auto-login" : "auto-register";
-                    messages.send(player, key);
-                    debug(player.getName() + " was signed in after the pre-join bypass,"
-                            + " sent " + key);
+                    // The console audit line follows the same login/register
+                    // split and does not expose the internal path taken.
+                    boolean wasRegistered = preJoin.wasRegistered();
+                    String playerKey = wasRegistered ? "auto-login" : "auto-register";
+                    String consoleKey = wasRegistered ? "console-login" : "console-register";
+                    messages.send(player, playerKey);
+                    messages.sendConsole(player, consoleKey);
+                    debug(player.getName() + " was signed in after the pre-join bypass, sent " + playerKey);
                 } else {
                     debug(player.getName() + " is already authenticated, skipping");
                 }
@@ -120,11 +124,15 @@ public final class BedrockListener implements Listener {
                 authMe.forceLogin(player);
                 debug(name + " is registered, signed in without password");
                 messages.send(player, "auto-login");
+                messages.sendConsole(player, "console-login");
             } else if (config.isAutoRegister()) {
                 authMe.forceRegister(player, randomPassword(config.getPasswordLength()), true);
                 debug(name + " was not registered, registered with a random password and signed in");
                 messages.send(player, "auto-register");
+                messages.sendConsole(player, "console-register");
             } else {
+                // Not let through: no notification, this stays a debug-only
+                // line so owners can spot players stuck in manual registration
                 debug(name + " is not registered and auto-register is disabled, leaving the"
                         + " AuthMe registration flow to the player");
             }

@@ -4,6 +4,10 @@
 auto-login: "&aXbox Live doğrulaması ile otomatik olarak giriş yapıldı."
 auto-register: "&aXbox Live doğrulaması ile otomatik kayıt ve giriş yapıldı."
 
+# Bir Bedrock oyuncusu geçtiğinde konsola çıkan bildirimler.
+console-login: "Bedrock oyuncusu {name} (uuid={uuid}, Xbox Live ile doğrulandı) otomatik olarak oturum açtı"
+console-register: "Bedrock oyuncusu {name} (uuid={uuid}, Xbox Live ile doğrulandı) kayıt oldu ve oturum açtı"
+
 command-reload-done: "&aYapılandırma ve mesajlar yeniden yüklendi."
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7Etkin: {state}"

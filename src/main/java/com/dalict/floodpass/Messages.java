@@ -3,6 +3,7 @@ package com.dalict.floodpass;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -56,6 +57,8 @@ public final class Messages {
     private static final String[] KNOWN_KEYS = {
             "auto-login",
             "auto-register",
+            "console-login",
+            "console-register",
             "command-reload-done",
             "command-status-header",
             "command-status-state",
@@ -135,14 +138,23 @@ public final class Messages {
     /**
      * Extracts every bundled language file into the {@code lang/} folder so
      * administrators can switch languages or use them as templates without
-     * digging into the jar. Existing files are never overwritten.
+     * digging into the jar. Existing files are never overwritten; instead,
+     * message keys missing from an existing file are appended from the
+     * bundled template (see {@link LanguageSelfHealer}), so owners receive
+     * newly shipped keys on update without touching their translations.
      */
     public void extractBundledLanguages() {
         for (String lang : BUNDLED_LANGUAGES) {
             File file = fileFor(lang);
-            if (!file.exists() && hasBundled(lang)) {
-                extract(lang);
+            if (!file.exists()) {
+                if (hasBundled(lang)) {
+                    extract(lang); // A fresh extraction is already the complete template
+                }
+                continue;
             }
+            // Existing file: top up keys the current version needs. A no-op
+            // when the key set already matches.
+            LanguageSelfHealer.refresh(plugin, lang);
         }
     }
 
@@ -164,6 +176,31 @@ public final class Messages {
             return;
         }
         sender.sendMessage(message);
+    }
+
+    /**
+     * Sends the console notification stored under the given key to the server
+     * console (which also lands in the latest log file).
+     *
+     * <p>{@code {name}} resolves to the player name including the Floodgate
+     * prefix (the same name AuthMe stores), {@code {uuid}} to the player UUID
+     * - a Bedrock and a premium Java player may share one name, only the UUID
+     * tells the two identities apart. The text comes from the active language
+     * snapshot; the {@code [FloodPass]} prefix is added here, not in the
+     * language files. A missing or emptied key sends nothing: emptying a key
+     * is the documented way to silence a notification, no config needed.</p>
+     *
+     * @param player the Bedrock player the notification is about
+     * @param key    the message key ({@code console-login} / {@code console-register})
+     */
+    public void sendConsole(Player player, String key) {
+        String message = raw(key,
+                "{name}", player.getName(),
+                "{uuid}", String.valueOf(player.getUniqueId()));
+        if (message == null || message.isEmpty()) {
+            return;
+        }
+        plugin.getServer().getConsoleSender().sendMessage("[FloodPass] " + message);
     }
 
     /**

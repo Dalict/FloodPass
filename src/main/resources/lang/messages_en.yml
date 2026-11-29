@@ -4,6 +4,10 @@
 auto-login: "&aSigned in automatically via Xbox Live verification."
 auto-register: "&aRegistered and signed in automatically via Xbox Live verification."
 
+# Console notifications shown in the server log when a Bedrock player is let through.
+console-login: "Bedrock player {name} (uuid={uuid}, Xbox Live verified) signed in automatically"
+console-register: "Bedrock player {name} (uuid={uuid}, Xbox Live verified) registered and signed in automatically"
+
 command-reload-done: "&aConfiguration and messages reloaded."
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7Enabled: {state}"

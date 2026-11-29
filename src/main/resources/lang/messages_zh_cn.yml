@@ -4,6 +4,10 @@
 auto-login: "&a已通过 Xbox Live 验证，自动登录成功。"
 auto-register: "&a已通过 Xbox Live 验证，自动注册并登录成功。"
 
+# 基岩玩家被放行时输出到控制台与日志的审计通知。
+console-login: "检测到基岩玩家 {name}（uuid={uuid}，已通过 Xbox Live 验证），已自动登录"
+console-register: "检测到基岩玩家 {name}（uuid={uuid}，已通过 Xbox Live 验证），已自动注册并登录"
+
 command-reload-done: "&a配置与消息文件已重载。"
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7启用状态: {state}"

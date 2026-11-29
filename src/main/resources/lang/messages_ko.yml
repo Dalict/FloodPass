@@ -4,6 +4,10 @@
 auto-login: "&aXbox Live 인증을 통해 자동으로 로그인되었습니다."
 auto-register: "&aXbox Live 인증을 통해 자동으로 등록 및 로그인되었습니다."
 
+# Bedrock 플레이어가 통과할 때 콘솔과 로그에 출력되는 알림입니다.
+console-login: "Bedrock 플레이어 {name}(uuid={uuid}, Xbox Live 인증됨)이 자동으로 로그인했습니다"
+console-register: "Bedrock 플레이어 {name}(uuid={uuid}, Xbox Live 인증됨)이 자동으로 등록 후 로그인했습니다"
+
 command-reload-done: "&a설정과 메시지가 다시 로드되었습니다."
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7활성화: {state}"

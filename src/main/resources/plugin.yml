@@ -1,5 +1,5 @@
 name: FloodPass
-version: 1.0.5
+version: 1.0.6
 main: com.dalict.floodpass.FloodPassPlugin
 api-version: '1.13'
 folia-supported: true

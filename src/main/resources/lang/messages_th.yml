@@ -4,6 +4,10 @@
 auto-login: "&aเข้าสู่ระบบอัตโนมัติผ่านการยืนยัน Xbox Live"
 auto-register: "&aลงทะเบียนและเข้าสู่ระบบอัตโนมัติผ่านการยืนยัน Xbox Live"
 
+# การแจ้งเตือนในคอนโซลเมื่อผู้เล่น Bedrock ได้รับอนุญาตให้เข้าใช้งาน
+console-login: "ผู้เล่น Bedrock {name} (uuid={uuid} ยืนยันผ่าน Xbox Live) เข้าสู่ระบบอัตโนมัติ"
+console-register: "ผู้เล่น Bedrock {name} (uuid={uuid} ยืนยันผ่าน Xbox Live) ลงทะเบียนและเข้าสู่ระบบอัตโนมัติ"
+
 command-reload-done: "&aโหลดการตั้งค่าและข้อความใหม่แล้ว"
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7เปิดใช้งาน: {state}"

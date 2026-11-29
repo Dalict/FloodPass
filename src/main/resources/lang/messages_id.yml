@@ -4,6 +4,10 @@
 auto-login: "&aMasuk otomatis melalui verifikasi Xbox Live."
 auto-register: "&aTerdaftar dan masuk otomatis melalui verifikasi Xbox Live."
 
+# Notifikasi konsol saat pemain Bedrock diterima masuk.
+console-login: "Pemain Bedrock {name} (uuid={uuid}, terverifikasi Xbox Live) masuk secara otomatis"
+console-register: "Pemain Bedrock {name} (uuid={uuid}, terverifikasi Xbox Live) terdaftar dan masuk secara otomatis"
+
 command-reload-done: "&aKonfigurasi dan pesan telah dimuat ulang."
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7Diaktifkan: {state}"

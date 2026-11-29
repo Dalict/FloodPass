@@ -4,6 +4,10 @@
 auto-login: "&aĐã tự động đăng nhập qua xác minh Xbox Live."
 auto-register: "&aĐã tự động đăng ký và đăng nhập qua xác minh Xbox Live."
 
+# Thông báo trên console khi một người chơi Bedrock được cho qua.
+console-login: "Người chơi Bedrock {name} (uuid={uuid}, đã xác minh qua Xbox Live) đã tự động đăng nhập"
+console-register: "Người chơi Bedrock {name} (uuid={uuid}, đã xác minh qua Xbox Live) đã tự động đăng ký và đăng nhập"
+
 command-reload-done: "&aĐã tải lại cấu hình và tin nhắn."
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7Đã bật: {state}"

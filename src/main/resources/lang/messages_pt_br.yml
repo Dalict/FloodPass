@@ -4,6 +4,10 @@
 auto-login: "&aConectado automaticamente pela verificação do Xbox Live."
 auto-register: "&aRegistrado e conectado automaticamente pela verificação do Xbox Live."
 
+# Notificações no console quando um jogador Bedrock é liberado.
+console-login: "O jogador Bedrock {name} (uuid={uuid}, verificado via Xbox Live) entrou automaticamente"
+console-register: "O jogador Bedrock {name} (uuid={uuid}, verificado via Xbox Live) foi registrado e entrou automaticamente"
+
 command-reload-done: "&aConfiguração e mensagens recarregadas."
 command-status-header: "&bFloodPass &fv{version}"
 command-status-state: "&7Habilitado: {state}"
