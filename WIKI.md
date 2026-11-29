@@ -36,7 +36,7 @@ Admission is restored only when all four conditions hold:
 
 **Why it cannot be simpler**: AuthMe's antibot deny is also `KICK_OTHER`, and Bedrock names always violate the pattern. Restoring every matching connection would disable antibot protection for Bedrock players.
 
-**Why not relax the regex**: changing `allowedNicknameCharacters` to `'\.?[a-zA-Z0-9_]*'` would let **Java players use dotted names** and impersonate Bedrock players. FloodPass keeps the regex unchanged for Java players and exempts only genuine Bedrock UUIDs.
+**Why not relax the regex**: changing `allowedNicknameCharacters` to `'\.?[a-zA-Z0-9_]*'` would let **Java players use dotted names**. The collision guard would not weaken - AuthMe's premium trigger filter is hard-coded in its source, independent of that regex - but the real risk is name-squatting hijack: a Java player registers `.Steve` with their own password first, and when the real Bedrock Steve joins for the first time, FloodPass finds the account already registered and `forceLogin` walks them straight into the squatted account. FloodPass keeps the regex unchanged for Java players and exempts only genuine Bedrock UUIDs, which rules out squatting at the root.
 
 **How template matching works**:
 
@@ -58,12 +58,13 @@ When detection fails, the console prints a **once-per-session** warning containi
 
 - Only connections whose channel carries the `floodgate-player` attribute are touched — it is written only after Floodgate successfully decrypts and verifies the Xbox-signed data, and is always null for Java connections
 - The username becomes `prefix + name` (for example `.Dalict`)
-- AuthMe's own username filter `^[a-zA-Z0-9_]{2,16}$` sees the dot and skips premium verification
+- AuthMe's own username filter `^[a-zA-Z0-9_]{2,16}$` sees the dot and skips premium verification — this filter is hard-coded in AuthMe's source, independent of the owner-editable nickname regex, so relaxing that regex does not weaken this protection
 - Floodgate then builds the final identity from its verified data; the packet username is only a temporary value, so **no double prefix** can appear
+- The prefix is read live from Floodgate's `config.yml` (a Floodgate reload is picked up automatically); any value drives auto sign-in, registration and the nickname bypass. This guard additionally needs one character outside the filter - see Known Limitations
 
 Result: the Java account keeps premium passwordless sign-in, and the same-named Bedrock player joins through Xbox verification.
 
-**Without PacketEvents**: the feature is skipped and the plugin starts normally (since 1.0.3). On 1.0.2 and older, a missing PacketEvents caused a class-loading failure that prevented the whole plugin from loading; that is fixed.
+**Without PacketEvents**: the feature is skipped and the plugin loads and runs normally.
 
 ### 4. Pre-Join Dialog Bypass
 
@@ -212,7 +213,7 @@ The plugin treats the bundled jar files as the **template** and the disk files a
 
 - Bedrock accounts are stored under their Floodgate-prefixed name (`.Steve` by default). **Changing the Floodgate username prefix later breaks the name mapping** for existing accounts; migrate the AuthMe data, or let players re-register with a random password
 - `bypass-nickname-check` relies on the `characters_in_name` template in AuthMe's language files to recognize the deny; if detection fails, the console shows the kick text and a fix hint
-- With an empty Floodgate `username-prefix`, the name-collision guard cannot separate the two identities, and AuthMe itself would store both accounts under the same name; that setup is unsupported
+- The name-collision guard needs at least one character in the prefix that AuthMe's premium filter (`^[a-zA-Z0-9_]{2,16}$`) rejects - the default `.` qualifies. A prefix made purely of letters/digits/underscores (such as `BR_`) survives the rewrite and leaves the collision scenario unprotected; an empty prefix is worse still: the identities become indistinguishable and AuthMe stores both accounts under the same name. Both setups are unsupported. All other features are prefix-independent and work with any value (including empty)
 - AuthMe's nickname length limit (`maxNickLength`, default 20) is not bypassed; prefixed Bedrock names are at most 17 characters, which fits the default
 - `forceLogin` bypasses AuthMe two-factor authentication for that Bedrock account. For an Xbox-verified identity this is intended behavior
 - On AuthMe 6.x, a Bedrock player may see the **post-join** login dialog flash briefly; the **pre-join** dialog is skipped automatically
