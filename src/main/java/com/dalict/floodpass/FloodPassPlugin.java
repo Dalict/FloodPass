@@ -35,18 +35,20 @@ public final class FloodPassPlugin extends JavaPlugin implements CommandExecutor
 
     @Override
     public void onEnable() {
-        saveDefaultConfig();
-        selfHealConfiguration();
-
         // Hard dependencies are already guaranteed by plugin.yml; this is only
-        // a defensive check with a readable message.
-        String missing = missingDependency();
-        if (missing != null) {
-            getLogger().severe("Required dependency " + missing + " is missing, disabling."
-                    + " FloodPass needs both Floodgate and AuthMe.");
+        // a defensive check with a readable message. A plugin can be installed
+        // but fail to enable, in which case its API is unusable and FloodPass
+        // must not register listeners against it.
+        String unavailable = unavailableDependency();
+        if (unavailable != null) {
+            getLogger().severe("Required dependency " + unavailable + " is unavailable, disabling."
+                    + " FloodPass needs both Floodgate and AuthMe to be installed and enabled.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+
+        saveDefaultConfig();
+        selfHealConfiguration();
 
         settings = Settings.load(getConfig());
         messages = new Messages(this);
@@ -169,12 +171,26 @@ public final class FloodPassPlugin extends JavaPlugin implements CommandExecutor
         return Collections.emptyList();
     }
 
-    private String missingDependency() {
-        if (getServer().getPluginManager().getPlugin("floodgate") == null) {
-            return "Floodgate";
+    /**
+     * Returns the first required dependency that is not usable, or null when
+     * both Floodgate and AuthMe are installed and enabled.
+     *
+     * @return a human-readable dependency description, or null when both are ready
+     */
+    private String unavailableDependency() {
+        Plugin floodgate = getServer().getPluginManager().getPlugin("floodgate");
+        if (floodgate == null) {
+            return "Floodgate (not installed)";
         }
-        if (getServer().getPluginManager().getPlugin("AuthMe") == null) {
-            return "AuthMe";
+        if (!floodgate.isEnabled()) {
+            return "Floodgate (installed but not enabled)";
+        }
+        Plugin authMe = getServer().getPluginManager().getPlugin("AuthMe");
+        if (authMe == null) {
+            return "AuthMe (not installed)";
+        }
+        if (!authMe.isEnabled()) {
+            return "AuthMe (installed but not enabled)";
         }
         return null;
     }

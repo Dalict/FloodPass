@@ -238,6 +238,7 @@ The plugin treats the bundled jar files as the **template** and the disk files a
 | No console output on Windows with `nogui` | Started from a non-console host, invalid stdin handle | Remove `nogui`, or start the script from Explorer |
 | Config comments disappear after an upgrade | Versions before 1.0.4 rewrote the file through Bukkit's YAML save | Upgrade to 1.0.4+; old comments are in the backup |
 | No Bedrock sign-in notice in the console | The message key is emptied, or the language file is missing keys and fell back | Check whether `console-login` / `console-register` are empty; look at the "Loaded messages" line in the startup log |
+| Startup reports `Required dependency ... is unavailable` | Floodgate or AuthMe is not installed, or is installed but failed to enable | Check that plugin's startup log and fix its error; FloodPass comes back on the next restart once the dependency actually enables |
 
 Useful checks:
 

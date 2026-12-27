@@ -238,6 +238,7 @@ FloodPass 的所有玩家提示和控制台通知都来自语言文件，没有�
 | Windows 下 `nogui` 控制台没有任何输出 | 从非控制台宿主启动，stdin 句柄无效 | 去掉 `nogui`，或在资源管理器里双击启动脚本 |
 | 升级后配置注释消失 | 1.0.4 之前用 Bukkit 的 YAML 保存重写文件 | 升级到 1.0.4+；旧注释在备份里 |
 | 后台看不到基岩放行通知 | 对应消息键被置空，或语言文件缺失走了回退 | 检查 `console-login` / `console-register` 是否为空；看启动日志的"Loaded messages"行 |
+| 启动时报 `Required dependency ... is unavailable` | Floodgate 或 AuthMe 未安装，或已安装但启用失败 | 查看对应插件的启动日志并修复其错误；FloodPass 在依赖真正启用后随下次重启恢复 |
 
 常用检查：
 
